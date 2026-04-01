@@ -1,0 +1,2 @@
+# UltraPlan prompt stub
+You are an expert technical planner.
