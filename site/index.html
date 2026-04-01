@@ -7,16 +7,16 @@
   <meta name="description" content="alaude is a powerful AI coding assistant for your terminal. Use Claude, GPT, o-series reasoning models, or Gemini — all from one tool." />
   <style>
     :root {
-      --bg: #0a0a0f;
-      --bg2: #111118;
-      --bg3: #1a1a24;
-      --border: #2a2a3a;
-      --accent: #7c6ff7;
-      --accent2: #a78bfa;
-      --green: #34d399;
-      --text: #e2e2f0;
-      --muted: #8888aa;
-      --code-bg: #13131e;
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #1a1a1a;
+      --border: #2a2a2a;
+      --accent: #00c853;
+      --accent2: #69f0ae;
+      --green: #00c853;
+      --text: #f0f0f0;
+      --muted: #888888;
+      --code-bg: #111111;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,7 +41,7 @@
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      background: rgba(10,10,15,0.85);
+      background: rgba(10,10,10,0.85);
       backdrop-filter: blur(12px);
       z-index: 100;
     }
@@ -106,7 +106,7 @@
       object-fit: cover;
       margin: 0 auto 1.5rem;
       display: block;
-      box-shadow: 0 0 40px rgba(52, 211, 153, 0.25);
+      box-shadow: 0 0 40px rgba(0, 200, 83, 0.3);
     }
 
     .hero-badge {
@@ -141,7 +141,7 @@
 
     h1 em {
       font-style: normal;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 60%, #c084fc 100%);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -233,7 +233,7 @@
     .t-prompt { color: var(--green); }
     .t-cmd { color: var(--text); }
     .t-comment { color: var(--muted); }
-    .t-output { color: #94a3b8; }
+    .t-output { color: #aaaaaa; }
     .t-highlight { color: var(--accent2); }
     .t-success { color: var(--green); }
 
@@ -470,7 +470,7 @@
       <li><a href="#models">Models</a></li>
       <li><a href="#install">Install</a></li>
       <li><a href="https://github.com/alaude-ai/alaude">GitHub</a></li>
-      <li><a href="/docs" class="nav-cta">Docs</a></li>
+      <li><a href="https://github.com/alaude-ai/alaude#readme" class="nav-cta">Docs</a></li>
     </ul>
   </nav>
 
@@ -650,7 +650,7 @@ ANTHROPIC_DEFAULT_SONNET_MODEL=o4-mini ./cc</pre>
     <p>Free and open source. No subscriptions. Bring your own API key.</p>
     <div class="hero-actions">
       <a href="https://github.com/alaude-ai/alaude" class="btn-primary">View on GitHub</a>
-      <a href="/docs" class="btn-secondary">Read the Docs</a>
+      <a href="https://github.com/alaude-ai/alaude#readme" class="btn-secondary">Read the Docs</a>
     </div>
   </section>
 
