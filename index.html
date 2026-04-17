@@ -3,23 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>alaude — Claude Code, with every model</title>
-  <meta name="description" content="alaude is a powerful AI coding assistant for your terminal. Use Claude, GPT, o-series reasoning models, or Gemini — all from one tool." />
+  <title>Alaude — A desktop AI assistant for your computer</title>
+  <meta name="description" content="Alaude is a desktop AI assistant. Run local models with Ollama or route to Claude, GPT, Gemini, Grok, Kimi, Qwen, GLM. Domain-tuned Spaces, real tool calling, fully local telemetry." />
+  <meta property="og:title" content="Alaude — A desktop AI assistant" />
+  <meta property="og:description" content="One AI surface for local + cloud models. Spaces for Health, Finance, Legal, Real Estate, Education, Marketing. Tool calling in a workspace folder." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="alaude_logo.jpg" />
   <style>
     :root {
-      --bg: #0a0a0f;
-      --bg2: #111118;
-      --bg3: #1a1a24;
-      --border: #2a2a3a;
-      --accent: #7c6ff7;
-      --accent2: #a78bfa;
-      --green: #34d399;
-      --text: #e2e2f0;
-      --muted: #8888aa;
-      --code-bg: #13131e;
+      --bg: #0a0a0a;
+      --bg2: #111111;
+      --bg3: #1a1a1a;
+      --border: #2a2a2a;
+      --accent: #00c853;
+      --accent2: #69f0ae;
+      --green: #00c853;
+      --text: #f0f0f0;
+      --muted: #888888;
+      --code-bg: #0e0e0e;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
 
     body {
       background: var(--bg);
@@ -27,6 +33,7 @@
       font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       line-height: 1.6;
       min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
     }
 
     a { color: var(--accent2); text-decoration: none; }
@@ -37,11 +44,11 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 1.25rem 2rem;
+      padding: 1.1rem 2rem;
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      background: rgba(10,10,15,0.85);
+      background: rgba(10,10,10,0.85);
       backdrop-filter: blur(12px);
       z-index: 100;
     }
@@ -50,7 +57,7 @@
       display: flex;
       align-items: center;
       gap: 0.6rem;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--text);
       letter-spacing: -0.5px;
@@ -63,12 +70,11 @@
       object-fit: cover;
     }
 
-    .nav-logo span { color: var(--accent2); }
-
     .nav-links {
       display: flex;
-      gap: 2rem;
+      gap: 1.75rem;
       list-style: none;
+      align-items: center;
     }
 
     .nav-links a {
@@ -91,22 +97,27 @@
 
     .nav-cta:hover { background: var(--accent2) !important; text-decoration: none !important; }
 
+    @media (max-width: 720px) {
+      .nav-links li:not(:last-child) { display: none; }
+      nav { padding: 1rem 1.25rem; }
+    }
+
     /* HERO */
     .hero {
-      max-width: 860px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 6rem 2rem 4rem;
+      padding: 5rem 2rem 3rem;
       text-align: center;
     }
 
     .hero-logo {
-      width: 100px;
-      height: 100px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       object-fit: cover;
       margin: 0 auto 1.5rem;
       display: block;
-      box-shadow: 0 0 40px rgba(52, 211, 153, 0.25);
+      box-shadow: 0 0 40px rgba(0, 200, 83, 0.3);
     }
 
     .hero-badge {
@@ -132,7 +143,7 @@
     }
 
     h1 {
-      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-size: clamp(2.3rem, 5.5vw, 3.8rem);
       font-weight: 800;
       line-height: 1.1;
       letter-spacing: -1.5px;
@@ -141,34 +152,38 @@
 
     h1 em {
       font-style: normal;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 60%, #c084fc 100%);
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    .hero p {
-      font-size: 1.2rem;
+    .hero p.tagline {
+      font-size: 1.15rem;
       color: var(--muted);
-      max-width: 560px;
+      max-width: 620px;
       margin: 0 auto 2.5rem;
     }
 
     .hero-actions {
       display: flex;
-      gap: 1rem;
+      gap: 0.9rem;
       justify-content: center;
       flex-wrap: wrap;
+      margin-bottom: 1rem;
     }
 
     .btn-primary {
       background: var(--accent);
       color: #fff;
-      padding: 0.75rem 1.75rem;
+      padding: 0.8rem 1.6rem;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 600;
       transition: background 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .btn-primary:hover { background: var(--accent2); transform: translateY(-1px); text-decoration: none; }
@@ -176,37 +191,56 @@
     .btn-secondary {
       background: var(--bg3);
       color: var(--text);
-      padding: 0.75rem 1.75rem;
+      padding: 0.8rem 1.6rem;
       border-radius: 8px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 500;
       border: 1px solid var(--border);
       transition: border-color 0.2s, transform 0.1s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .btn-secondary:hover { border-color: var(--accent); transform: translateY(-1px); text-decoration: none; }
 
-    /* TERMINAL DEMO */
-    .demo {
-      max-width: 820px;
-      margin: 4rem auto;
-      padding: 0 2rem;
+    .hero-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
     }
 
-    .terminal {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      box-shadow: 0 24px 80px rgba(0,0,0,0.5);
-    }
-
-    .terminal-bar {
+    .hero-meta code {
+      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
       background: var(--bg3);
-      padding: 0.65rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.1rem 0.4rem;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    /* APP SCREENSHOT MOCK */
+    .app-mock-wrap {
+      max-width: 960px;
+      margin: 3rem auto 1rem;
+      padding: 0 1.5rem;
+    }
+
+    .app-mock {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.6), 0 0 60px rgba(0, 200, 83, 0.08);
+    }
+
+    .app-bar {
+      background: #161616;
+      padding: 0.7rem 1rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       border-bottom: 1px solid var(--border);
     }
 
@@ -215,47 +249,130 @@
     .dot-yellow { background: #febc2e; }
     .dot-green { background: #28c840; }
 
-    .terminal-title {
-      margin-left: 0.5rem;
+    .app-title {
+      margin-left: 0.6rem;
       font-size: 0.8rem;
       color: var(--muted);
       flex: 1;
       text-align: center;
     }
 
-    .terminal-body {
-      padding: 1.5rem;
-      font-family: 'SF Mono', 'Fira Code', 'Cascadia Code', monospace;
-      font-size: 0.875rem;
-      line-height: 1.8;
+    .app-body {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      min-height: 400px;
     }
 
-    .t-prompt { color: var(--green); }
-    .t-cmd { color: var(--text); }
-    .t-comment { color: var(--muted); }
-    .t-output { color: #94a3b8; }
-    .t-highlight { color: var(--accent2); }
-    .t-success { color: var(--green); }
+    .app-sidebar {
+      background: #0c0c0c;
+      border-right: 1px solid var(--border);
+      padding: 1rem 0.75rem;
+      font-size: 0.86rem;
+    }
+
+    .sidebar-section {
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.68rem;
+      margin: 0.75rem 0.5rem 0.4rem;
+    }
+
+    .space-item {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.4rem 0.6rem;
+      border-radius: 6px;
+      color: var(--text);
+      cursor: default;
+    }
+
+    .space-item.active {
+      background: rgba(0, 200, 83, 0.12);
+      color: var(--accent2);
+    }
+
+    .space-item:hover { background: var(--bg3); }
+
+    .app-chat {
+      padding: 1.25rem 1.5rem;
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .msg {
+      padding: 0.7rem 0.95rem;
+      border-radius: 10px;
+      max-width: 85%;
+      line-height: 1.55;
+    }
+
+    .msg-user {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      align-self: flex-end;
+    }
+
+    .msg-ai {
+      background: transparent;
+      border: 1px solid rgba(0, 200, 83, 0.25);
+      align-self: flex-start;
+    }
+
+    .msg-ai strong { color: var(--accent2); }
+
+    .tool-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(0, 200, 83, 0.1);
+      border: 1px solid rgba(0, 200, 83, 0.3);
+      color: var(--accent2);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      margin: 0.15rem 0.15rem 0.15rem 0;
+    }
+
+    .model-pill {
+      display: inline-block;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-left: 0.4rem;
+    }
+
+    @media (max-width: 720px) {
+      .app-body { grid-template-columns: 1fr; }
+      .app-sidebar { display: none; }
+    }
 
     /* PROVIDERS */
     .providers {
-      max-width: 860px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 2rem 2rem 5rem;
+      padding: 3rem 2rem 4rem;
       text-align: center;
     }
 
     .providers-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.15em;
       color: var(--muted);
-      margin-bottom: 2rem;
+      margin-bottom: 1.75rem;
     }
 
     .provider-chips {
       display: flex;
-      gap: 1rem;
+      gap: 0.6rem;
       justify-content: center;
       flex-wrap: wrap;
     }
@@ -264,24 +381,21 @@
       background: var(--bg3);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 0.6rem 1.2rem;
-      font-size: 0.9rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.86rem;
       font-weight: 500;
       color: var(--text);
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
     }
 
-    /* FEATURES */
+    /* SECTION */
     .section {
-      max-width: 1000px;
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 5rem 2rem;
+      padding: 4.5rem 2rem;
     }
 
     .section-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.15em;
       color: var(--accent2);
@@ -289,31 +403,38 @@
     }
 
     .section h2 {
-      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-size: clamp(1.7rem, 3.8vw, 2.4rem);
       font-weight: 700;
       letter-spacing: -0.5px;
-      margin-bottom: 3rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 620px;
+      margin-bottom: 2.75rem;
+      font-size: 1.02rem;
     }
 
     .features-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
+      gap: 1.1rem;
     }
 
     .feature-card {
       background: var(--bg2);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1.5rem;
-      transition: border-color 0.2s;
+      padding: 1.4rem;
+      transition: border-color 0.2s, transform 0.2s;
     }
 
-    .feature-card:hover { border-color: var(--accent); }
+    .feature-card:hover { border-color: var(--accent); transform: translateY(-2px); }
 
     .feature-icon {
-      font-size: 1.5rem;
-      margin-bottom: 0.75rem;
+      font-size: 1.4rem;
+      margin-bottom: 0.65rem;
     }
 
     .feature-card h3 {
@@ -323,340 +444,565 @@
     }
 
     .feature-card p {
-      font-size: 0.875rem;
+      font-size: 0.88rem;
       color: var(--muted);
       line-height: 1.6;
     }
 
-    /* MODELS TABLE */
-    .models-section {
+    /* SPACES */
+    .spaces-section {
       background: var(--bg2);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
-    .models-inner {
-      max-width: 900px;
+    .spaces-inner {
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 5rem 2rem;
+      padding: 4.5rem 2rem;
     }
 
-    .models-inner .section-label { margin-bottom: 0.75rem; }
-    .models-inner h2 { margin-bottom: 2rem; }
-
-    .models-grid {
+    .spaces-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1rem;
     }
 
-    .model-group {
-      background: var(--bg3);
+    .space-card {
+      background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 1.25rem;
+      padding: 1.2rem;
     }
 
-    .model-group-header {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--accent2);
-      margin-bottom: 0.75rem;
+    .space-card .space-emoji {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+      display: block;
+    }
+
+    .space-card h3 {
+      font-size: 0.98rem;
       font-weight: 600;
+      margin-bottom: 0.3rem;
     }
 
-    .model-list {
+    .space-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* MODELS */
+    .models-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 4.5rem 2rem;
+    }
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .model-group {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+    }
+
+    .model-group h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .model-group ul {
       list-style: none;
+      font-size: 0.85rem;
+      color: var(--muted);
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.25rem;
     }
 
-    .model-list li {
-      font-family: 'SF Mono', monospace;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-
-    /* INSTALL */
-    .install-section {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 5rem 2rem;
-    }
-
-    .install-section .section-label { margin-bottom: 0.75rem; }
-    .install-section h2 { margin-bottom: 2rem; }
-
-    .code-block {
-      background: var(--code-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      margin-bottom: 1rem;
-    }
-
-    .code-block-header {
-      background: var(--bg3);
-      padding: 0.5rem 1rem;
-      font-size: 0.75rem;
-      color: var(--muted);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .code-block pre {
-      padding: 1.25rem;
+    .model-group li {
       font-family: 'SF Mono', 'Fira Code', monospace;
-      font-size: 0.875rem;
-      line-height: 1.7;
-      overflow-x: auto;
-      color: var(--text);
+      font-size: 0.8rem;
     }
 
-    .code-block pre .c { color: var(--muted); }
-    .code-block pre .kw { color: var(--accent2); }
-    .code-block pre .str { color: var(--green); }
-
-    /* CTA */
-    .cta-section {
-      text-align: center;
-      padding: 6rem 2rem;
-      background: linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+    /* DOWNLOAD */
+    .download-section {
+      background: linear-gradient(180deg, var(--bg) 0%, #081c0f 100%);
       border-top: 1px solid var(--border);
     }
 
-    .cta-section h2 {
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
-      font-weight: 700;
-      letter-spacing: -0.5px;
-      margin-bottom: 1rem;
+    .download-inner {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 4.5rem 2rem;
+      text-align: center;
     }
 
-    .cta-section p {
-      color: var(--muted);
-      font-size: 1.1rem;
-      margin-bottom: 2.5rem;
+    .download-card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
     }
+
+    .dl-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.25rem;
+      text-align: left;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .dl-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+    .dl-card .dl-icon {
+      font-size: 1.8rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .dl-card h4 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .dl-card p {
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-bottom: 0.85rem;
+      font-family: 'SF Mono', monospace;
+    }
+
+    .dl-card a {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .dl-card.pending a {
+      background: var(--bg3);
+      color: var(--muted);
+      pointer-events: none;
+      border: 1px solid var(--border);
+    }
+
+    .dl-card a:hover { background: var(--accent2); text-decoration: none; }
+
+    .gatekeeper {
+      margin-top: 2rem;
+      padding: 1rem 1.25rem;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    .gatekeeper strong { color: var(--text); }
+
+    .gatekeeper code {
+      font-family: 'SF Mono', monospace;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      color: var(--text);
+      font-size: 0.8rem;
+    }
+
+    /* CODE BLOCK */
+    pre.code-block {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 0.83rem;
+      line-height: 1.7;
+      color: var(--text);
+      overflow-x: auto;
+      margin-top: 1.25rem;
+    }
+
+    pre.code-block .c { color: var(--muted); }
+    pre.code-block .p { color: var(--accent); }
+    pre.code-block .k { color: var(--accent2); }
 
     /* FOOTER */
     footer {
       border-top: 1px solid var(--border);
-      padding: 2rem;
+      padding: 2.5rem 2rem;
       text-align: center;
-      font-size: 0.85rem;
       color: var(--muted);
+      font-size: 0.85rem;
     }
 
-    footer span { color: var(--text); }
-
-    @media (max-width: 600px) {
-      nav { padding: 1rem; }
-      .nav-links { display: none; }
-      .hero { padding: 4rem 1.25rem 3rem; }
+    footer .foot-links {
+      display: flex;
+      gap: 1.25rem;
+      justify-content: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
     }
+
+    footer .foot-links a { color: var(--muted); }
+    footer .foot-links a:hover { color: var(--text); text-decoration: none; }
   </style>
 </head>
 <body>
 
   <!-- NAV -->
   <nav>
-    <div class="nav-logo">
-      <img src="alaude_logo.jpg" alt="alaude logo" />
-      al<span>aude</span>
-    </div>
+    <a href="#" class="nav-logo">
+      <img src="alaude_logo.jpg" alt="Alaude" />
+      <span>Alaude</span>
+    </a>
     <ul class="nav-links">
       <li><a href="#features">Features</a></li>
+      <li><a href="#spaces">Spaces</a></li>
       <li><a href="#models">Models</a></li>
-      <li><a href="#install">Install</a></li>
-      <li><a href="https://github.com/yourusername/alaude">GitHub</a></li>
-      <li><a href="/docs" class="nav-cta">Docs</a></li>
+      <li><a href="https://github.com/alsayadi/alaude-desktop" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="#download" class="nav-cta">Download</a></li>
     </ul>
   </nav>
 
   <!-- HERO -->
   <section class="hero">
-    <img src="alaude_logo.jpg" alt="alaude" class="hero-logo" />
-    <div class="hero-badge">Now with GPT-5 & o4 support</div>
-    <h1>Claude Code,<br />with <em>every model</em></h1>
-    <p>
-      A powerful AI coding assistant for your terminal.
-      Use Claude, GPT, o-series reasoning models, or Gemini —
-      all from one tool, with full tool-calling and streaming.
+    <img src="alaude_logo.jpg" alt="Alaude" class="hero-logo" />
+    <div class="hero-badge">v0.2.65 · macOS ready</div>
+    <h1>A desktop AI assistant<br/>for <em>your computer</em> — not your browser tab.</h1>
+    <p class="tagline">
+      One surface for every model. Run Qwen, Gemma, Llama, DeepSeek <strong>locally</strong>
+      via Ollama — or route to Claude, GPT, Gemini, Grok, Kimi, Qwen, GLM when you need
+      the heavy hitters. Domain-tuned Spaces, real tool calling in a workspace folder,
+      and telemetry that stays on <em>your</em> disk.
     </p>
     <div class="hero-actions">
-      <a href="#install" class="btn-primary">Get Started</a>
-      <a href="https://github.com/yourusername/alaude" class="btn-secondary">View on GitHub</a>
+      <a href="#download" class="btn-primary">↓ Download for macOS</a>
+      <a href="https://github.com/alsayadi/alaude-desktop" class="btn-secondary" target="_blank" rel="noopener">★ View on GitHub</a>
+    </div>
+    <div class="hero-meta">
+      Free · MIT licensed · Works offline with <code>ollama</code>
     </div>
   </section>
 
-  <!-- TERMINAL DEMO -->
-  <div class="demo">
-    <div class="terminal">
-      <div class="terminal-bar">
+  <!-- APP MOCK -->
+  <div class="app-mock-wrap">
+    <div class="app-mock">
+      <div class="app-bar">
         <div class="dot dot-red"></div>
         <div class="dot dot-yellow"></div>
         <div class="dot dot-green"></div>
-        <div class="terminal-title">alaude</div>
+        <div class="app-title">Alaude</div>
       </div>
-      <div class="terminal-body">
-        <div><span class="t-comment"># Switch to GPT-5</span></div>
-        <div><span class="t-prompt">$</span> <span class="t-cmd">ANTHROPIC_DEFAULT_SONNET_MODEL=gpt-5 ./cc</span></div>
-        <br />
-        <div><span class="t-highlight">✻</span> <span class="t-output">alaude v1.0.24 — provider: openai / model: gpt-5</span></div>
-        <div><span class="t-output">  Tools enabled: bash, file_edit, web_search, ...</span></div>
-        <br />
-        <div><span class="t-prompt">></span> <span class="t-cmd">refactor the auth module to use JWT</span></div>
-        <br />
-        <div><span class="t-highlight">●</span> <span class="t-output">Reading src/auth/session.ts...</span></div>
-        <div><span class="t-highlight">●</span> <span class="t-output">Writing src/auth/jwt.ts...</span></div>
-        <div><span class="t-success">✔</span> <span class="t-output">Done. Updated 4 files, added jsonwebtoken dependency.</span></div>
+      <div class="app-body">
+        <aside class="app-sidebar">
+          <div class="sidebar-section">Spaces</div>
+          <div class="space-item">💬 General</div>
+          <div class="space-item active">🩺 Health</div>
+          <div class="space-item">💰 Finance</div>
+          <div class="space-item">🏠 Real Estate</div>
+          <div class="space-item">⚖️ Legal</div>
+          <div class="space-item">📚 Education</div>
+          <div class="space-item">📣 Marketing</div>
+          <div class="sidebar-section">Models</div>
+          <div class="space-item">🦙 qwen3.6:7b</div>
+          <div class="space-item">☁️ claude-opus-4</div>
+          <div class="space-item">☁️ gpt-4o</div>
+        </aside>
+        <div class="app-chat">
+          <div class="msg msg-user">Analyze my CBC panel. HGB 11.2, MCV 68, ferritin 8.</div>
+          <div class="msg msg-ai">
+            <strong>🩺 Health Space</strong>
+            <span class="model-pill">claude-opus-4</span>
+            <div style="margin-top:0.5rem">
+              Low hemoglobin with microcytosis and very low ferritin points to
+              iron-deficiency anemia. Running lab reference check and flagging red flags:
+            </div>
+            <div style="margin-top:0.5rem">
+              <span class="tool-chip">🛠 analyze_lab_result</span>
+              <span class="tool-chip">🛠 red_flag_triage</span>
+              <span class="tool-chip">🛠 score_phq9</span>
+            </div>
+            <div style="margin-top:0.5rem; color: var(--muted); font-size: 0.8rem">
+              <em>Informational only — not a diagnosis. See a clinician.</em>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- PROVIDER CHIPS -->
-  <div class="providers">
-    <div class="providers-label">Works with all major providers</div>
+  <!-- PROVIDERS -->
+  <section class="providers">
+    <div class="providers-label">Works with</div>
     <div class="provider-chips">
-      <div class="chip">🔵 Anthropic Claude</div>
-      <div class="chip">🟢 OpenAI GPT</div>
-      <div class="chip">🟠 OpenAI o-series</div>
-      <div class="chip">🔴 Google Gemini</div>
+      <div class="chip">🟠 Anthropic Claude</div>
+      <div class="chip">🟢 OpenAI GPT · o-series</div>
+      <div class="chip">🔵 Google Gemini</div>
+      <div class="chip">⚫ xAI Grok</div>
+      <div class="chip">🌙 Moonshot Kimi</div>
+      <div class="chip">☁️ Alibaba Qwen</div>
+      <div class="chip">🔷 Zhipu GLM-5.1</div>
+      <div class="chip">🦙 Ollama (local)</div>
     </div>
-  </div>
+  </section>
 
   <!-- FEATURES -->
   <section class="section" id="features">
-    <div class="section-label">Why alaude</div>
-    <h2>Everything you need,<br />on any model</h2>
+    <div class="section-label">Features</div>
+    <h2>Everything a single-model chat app isn't.</h2>
+    <p class="section-intro">
+      Alaude is the Swiss Army knife between you and every LLM you care about —
+      local or cloud, chat or tool-running, general or domain-tuned.
+    </p>
     <div class="features-grid">
       <div class="feature-card">
-        <div class="feature-icon">🔀</div>
-        <h3>Multi-provider routing</h3>
-        <p>Set one env var to switch between Anthropic, OpenAI, and Gemini. alaude automatically routes to the right provider based on model name.</p>
+        <div class="feature-icon">🦙</div>
+        <h3>Local models via Ollama</h3>
+        <p>One-click install of Qwen 3.6, Gemma 4, Llama 3.2/3.3, DeepSeek R1, and anything else with an Ollama tag. Progress bar, cancel button, and it shows up alongside cloud models in the dropdown.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">☁️</div>
+        <h3>Every major cloud provider</h3>
+        <p>Anthropic, OpenAI (GPT-4, o3, o4), Google Gemini, xAI Grok, Moonshot Kimi, Alibaba Qwen, Zhipu GLM-5.1. Keys live in <code>~/.claude/.credentials.json</code> with mode 0600.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🧭</div>
+        <h3>Domain-tuned Spaces</h3>
+        <p>Seven built-in modes with their own system prompts and quick-actions: General, Health, Finance, Real Estate, Legal, Education, Marketing. Create your own in-app.</p>
       </div>
       <div class="feature-card">
         <div class="feature-icon">🛠️</div>
-        <h3>Full tool calling</h3>
-        <p>Tool use works on all providers. Anthropic tool definitions are automatically translated to OpenAI function schemas and back.</p>
+        <h3>Real tool calling</h3>
+        <p>Point Alaude at a workspace folder and the model can <code>read_file</code>, <code>write_file</code>, <code>list_directory</code>, <code>run_command</code>, <code>open_in_browser</code>, and <code>start_dev_server</code>. Activity chips show every call live.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🧠</div>
-        <h3>Reasoning models</h3>
-        <p>Use o1, o3, or o4-mini with automatic <code>reasoning_effort</code> mapping. Thinking tokens handled transparently.</p>
+        <div class="feature-icon">📊</div>
+        <h3>OODA loop &amp; self-auditing UX</h3>
+        <p>Every interaction is logged locally. A priority-ordered analyzer runs six diagnose rules — provider error rates, retry patterns, quick-action abandonment, latency outliers — and proposes fixes. Humans still decide.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">⚡</div>
-        <h3>Real-time streaming</h3>
-        <p>Token streaming with accurate usage counts across all providers. No waiting for full responses.</p>
+        <div class="feature-icon">🔒</div>
+        <h3>Telemetry stays local</h3>
+        <p>Event logs write to <code>~/.claude/alaude-events.ndjson</code>. UX proposals write to <code>~/.claude/alaude-ux-proposals.md</code>. Nothing leaves your machine except outbound requests to the providers you picked.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">📁</div>
-        <h3>Agentic file editing</h3>
-        <p>Read, write, edit, and search files. Run bash commands. Multi-step tasks with full context.</p>
+        <div class="feature-icon">✨</div>
+        <h3>Chat polish</h3>
+        <p>Real markdown, copy buttons on code blocks, hover-to-copy responses, smart auto-scroll, voice input, file attachments (PDF, DOCX, XLSX, images), drag-and-drop. <code>⌘K</code> to focus, <code>⌘N</code> for a new session.</p>
       </div>
       <div class="feature-card">
-        <div class="feature-icon">🚀</div>
-        <h3>Built on Bun</h3>
-        <p>Near-instant startup, fast package installs, and TypeScript-native execution. No transpile step.</p>
+        <div class="feature-icon">🏥</div>
+        <h3>Health Space tools</h3>
+        <p>Lab reference DB, drug interaction checks, PHQ-9 / GAD-7 screening, BMI/BMR calculators, red-flag triage. Informational only — every response carries the clinician-reminder banner.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚙️</div>
+        <h3>Three-process architecture</h3>
+        <p>Renderer ↔ Electron main ↔ API worker (plain Node with a DNS fallback monkey-patch). Heavy LLM work doesn't block the UI, and VPN DNS resolvers can't break requests to <code>api.anthropic.com</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPACES -->
+  <section class="spaces-section" id="spaces">
+    <div class="spaces-inner">
+      <div class="section-label">Spaces</div>
+      <h2>Seven tuned modes. Plus your own.</h2>
+      <p class="section-intro">
+        Every Space ships with its own system prompt, quick-actions, and (where it makes sense)
+        domain tools. Switch modes in one click. Define custom Spaces in-app for anything
+        the built-ins don't cover.
+      </p>
+      <div class="spaces-grid">
+        <div class="space-card">
+          <span class="space-emoji">💬</span>
+          <h3>General</h3>
+          <p>The default. A no-op system prompt — everything else gets domain context layered on top of this.</p>
+        </div>
+        <div class="space-card">
+          <span class="space-emoji">🩺</span>
+          <h3>Health</h3>
+          <p>Lab result analysis, drug interaction checks, PHQ-9 / GAD-7 screening, BMI/BMR calculators, red-flag triage. Informational only.</p>
+        </div>
+        <div class="space-card">
+          <span class="space-emoji">💰</span>
+          <h3>Finance</h3>
+          <p>Budgets, invoices, P&amp;L analysis, cash-flow forecasts. Drop in a spreadsheet, ask in plain English.</p>
+        </div>
+        <div class="space-card">
+          <span class="space-emoji">🏠</span>
+          <h3>Real Estate</h3>
+          <p>Property analysis, MLS listings, investment ROI. Paste a listing URL or PDF, get the numbers that matter.</p>
+        </div>
+        <div class="space-card">
+          <span class="space-emoji">⚖️</span>
+          <h3>Legal</h3>
+          <p>Contract review, NDA drafting, compliance checks. Plain-language summaries with the sharp edges flagged.</p>
+        </div>
+        <div class="space-card">
+          <span class="space-emoji">📚</span>
+          <h3>Education</h3>
+          <p>Lesson plans, quizzes, grading, study guides. Scoped to a grade level and framework of your choice.</p>
+        </div>
+        <div class="space-card">
+          <span class="space-emoji">📣</span>
+          <h3>Marketing</h3>
+          <p>Social posts, email campaigns, SEO, ad copy. Tuned for formats that actually ship.</p>
+        </div>
+        <div class="space-card" style="border-style: dashed;">
+          <span class="space-emoji">➕</span>
+          <h3>Custom Spaces</h3>
+          <p>Create your own in-app. Each gets its own system prompt, placeholder copy, and quick-actions.</p>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- MODELS -->
-  <div class="models-section" id="models">
-    <div class="models-inner">
-      <div class="section-label">Model support</div>
-      <h2>Use any model you want</h2>
-      <div class="models-grid">
-        <div class="model-group">
-          <div class="model-group-header">Anthropic</div>
-          <ul class="model-list">
-            <li>claude-opus-4-5</li>
-            <li>claude-sonnet-4-5</li>
-            <li>claude-haiku-3-5</li>
-          </ul>
-        </div>
-        <div class="model-group">
-          <div class="model-group-header">OpenAI GPT</div>
-          <ul class="model-list">
-            <li>gpt-5</li>
-            <li>gpt-5.4</li>
-            <li>gpt-4o</li>
-            <li>gpt-4o-mini</li>
-          </ul>
-        </div>
-        <div class="model-group">
-          <div class="model-group-header">OpenAI Reasoning</div>
-          <ul class="model-list">
-            <li>o1</li>
-            <li>o3</li>
-            <li>o3-mini</li>
-            <li>o4-mini</li>
-          </ul>
-        </div>
-        <div class="model-group">
-          <div class="model-group-header">Google Gemini</div>
-          <ul class="model-list">
-            <li>gemini-2.0-flash</li>
-            <li>gemini-1.5-pro</li>
-            <li>gemini-1.5-flash</li>
-          </ul>
-        </div>
+  <section class="section" id="models">
+    <div class="section-label">Models</div>
+    <h2>Local or cloud — the dropdown is the only difference.</h2>
+    <p class="section-intro">
+      When the prompt shouldn't leave your machine, run it on-device. When you need
+      heavier horsepower, route it out. Tool calling is enabled for capable models
+      and disabled for the tiny ones that can't reliably format tool calls.
+    </p>
+    <div class="models-grid">
+      <div class="model-group">
+        <h4>🦙 Local (Ollama)</h4>
+        <ul>
+          <li>qwen3.6 · 7B / 14B / 32B</li>
+          <li>gemma-4 · E2B / E4B / 26B / 31B</li>
+          <li>llama-3.2 · 1B / 3B / 11B</li>
+          <li>llama-3.3 · 70B</li>
+          <li>deepseek-r1 · distilled</li>
+          <li>+ any Ollama tag</li>
+        </ul>
       </div>
-    </div>
-  </div>
-
-  <!-- INSTALL -->
-  <section class="install-section" id="install">
-    <div class="section-label">Get started</div>
-    <h2>Up and running in 60 seconds</h2>
-
-    <div class="code-block">
-      <div class="code-block-header">1. Clone &amp; install</div>
-      <pre><span class="c"># Clone the repo</span>
-git clone https://github.com/yourusername/alaude.git
-cd alaude
-
-<span class="c"># Install dependencies (requires Bun)</span>
-bun install</pre>
-    </div>
-
-    <div class="code-block">
-      <div class="code-block-header">2. Add your API key(s)</div>
-      <pre><span class="c"># Add to ~/.zshrc or ~/.bashrc</span>
-<span class="kw">export</span> <span class="str">ANTHROPIC_API_KEY</span>=<span class="str">"sk-ant-..."</span>
-<span class="kw">export</span> <span class="str">OPENAI_API_KEY</span>=<span class="str">"sk-proj-..."</span>   <span class="c"># optional</span>
-<span class="kw">export</span> <span class="str">GEMINI_API_KEY</span>=<span class="str">"AIza..."</span>        <span class="c"># optional</span></pre>
-    </div>
-
-    <div class="code-block">
-      <div class="code-block-header">3. Run</div>
-      <pre><span class="c"># Default (Claude)</span>
-./cc
-
-<span class="c"># Use GPT-4o instead</span>
-ANTHROPIC_DEFAULT_SONNET_MODEL=gpt-4o ./cc
-
-<span class="c"># Use o4-mini for hard problems</span>
-ANTHROPIC_DEFAULT_SONNET_MODEL=o4-mini ./cc</pre>
+      <div class="model-group">
+        <h4>🟠 Anthropic</h4>
+        <ul>
+          <li>claude-opus-4-7</li>
+          <li>claude-sonnet-4-6</li>
+          <li>claude-haiku-4-5</li>
+        </ul>
+      </div>
+      <div class="model-group">
+        <h4>🟢 OpenAI</h4>
+        <ul>
+          <li>gpt-4o / gpt-4-turbo</li>
+          <li>o3 · o4-mini</li>
+        </ul>
+      </div>
+      <div class="model-group">
+        <h4>🔵 Google</h4>
+        <ul>
+          <li>gemini-2.5-pro</li>
+          <li>gemini-2.5-flash</li>
+        </ul>
+      </div>
+      <div class="model-group">
+        <h4>⚫ xAI · 🌙 Moonshot</h4>
+        <ul>
+          <li>grok-4</li>
+          <li>kimi-k2</li>
+        </ul>
+      </div>
+      <div class="model-group">
+        <h4>☁️ Qwen · 🔷 GLM</h4>
+        <ul>
+          <li>qwen-max / qwen-plus</li>
+          <li>glm-5.1</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="cta-section">
-    <h2>Start coding with any model</h2>
-    <p>Free and open source. No subscriptions. Bring your own API key.</p>
-    <div class="hero-actions">
-      <a href="https://github.com/yourusername/alaude" class="btn-primary">View on GitHub</a>
-      <a href="/docs" class="btn-secondary">Read the Docs</a>
+  <!-- DOWNLOAD -->
+  <section class="download-section" id="download">
+    <div class="download-inner">
+      <div class="section-label">Download</div>
+      <h2>Grab the latest build.</h2>
+      <p class="section-intro" style="margin-left: auto; margin-right: auto;">
+        v0.2.65 · macOS today · Windows &amp; Linux next.
+      </p>
+      <div class="download-card-grid">
+        <div class="dl-card">
+          <div class="dl-icon">🍎</div>
+          <h4>macOS · Apple Silicon</h4>
+          <p>M1 / M2 / M3 / M4 · arm64</p>
+          <a href="https://github.com/alsayadi/alaude-desktop/releases/latest" target="_blank" rel="noopener">Download .dmg</a>
+        </div>
+        <div class="dl-card">
+          <div class="dl-icon">🍏</div>
+          <h4>macOS · Intel</h4>
+          <p>x64 · older Macs</p>
+          <a href="https://github.com/alsayadi/alaude-desktop/releases/latest" target="_blank" rel="noopener">Download .dmg</a>
+        </div>
+        <div class="dl-card pending">
+          <div class="dl-icon">🪟</div>
+          <h4>Windows</h4>
+          <p>coming soon</p>
+          <a>Setup .exe</a>
+        </div>
+        <div class="dl-card pending">
+          <div class="dl-icon">🐧</div>
+          <h4>Linux</h4>
+          <p>coming soon</p>
+          <a>.AppImage · .deb</a>
+        </div>
+      </div>
+
+      <div class="gatekeeper">
+        <strong>First launch on macOS.</strong> The build is unsigned (no Apple Developer
+        cert yet). Gatekeeper will say <em>"Alaude" cannot be opened because the developer
+        cannot be verified.</em> Either right-click the app → <strong>Open</strong> →
+        <strong>Open</strong>, or run
+        <code>xattr -cr /Applications/Alaude.app</code> once in Terminal. After that, it
+        launches normally.
+      </div>
+
+      <pre class="code-block" style="text-align: left;"><span class="c"># or build from source</span>
+git clone <span class="k">git@github.com:alsayadi/alaude-desktop.git</span>
+<span class="p">cd</span> alaude-desktop
+npm install
+npm start</pre>
     </div>
   </section>
 
   <!-- FOOTER -->
   <footer>
-    <p><span>alaude</span> — Built on <a href="https://github.com/anthropics/claude-code">Claude Code</a> · MIT License · <a href="https://github.com/yourusername/alaude">GitHub</a></p>
+    <div class="foot-links">
+      <a href="https://github.com/alsayadi/alaude-desktop" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/alsayadi/alaude-desktop/releases/latest" target="_blank" rel="noopener">Releases</a>
+      <a href="https://github.com/alsayadi/alaude-desktop/issues" target="_blank" rel="noopener">Issues</a>
+      <a href="https://github.com/alsayadi/alaude-desktop/blob/main/LICENSE" target="_blank" rel="noopener">License (MIT)</a>
+    </div>
+    <div>
+      © 2026 Alaude · Built with Electron, Ollama, and a lot of heavy assist from Claude Code.
+    </div>
+    <div style="margin-top: 0.5rem; font-size: 0.78rem;">
+      Health Space is informational only and does not replace qualified medical advice.
+    </div>
   </footer>
 
 </body>
